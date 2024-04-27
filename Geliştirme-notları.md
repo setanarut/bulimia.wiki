@@ -2,6 +2,8 @@
 
 ## ShapeFilter kullanarak hızlı çarpışma filtreleme
 
+
+
 Sincap'ın çarpışmaları göz ardı etmenin iki temel yolu vardır: gruplar ve kategori maskeleri.
 
 Gruplar, karmaşık bir nesnenin parçaları arasındaki çarpışmaları göz ardı etmek için kullanılır. Bir ragdoll buna iyi bir örnektir. Bir kolu gövdeye bağlarken, bunların üst üste gelmesine izin vermesini isteyeceksiniz. Gruplar tam olarak bunu yapmanıza olanak tanır. Aynı gruba sahip şekiller çarpışma oluşturmaz. Yani bir ragdoll'deki tüm şekilleri aynı gruba yerleştirerek onun diğer parçalarıyla çarpışmasını önleyeceksiniz.
@@ -10,7 +12,13 @@ Kategori maskeleri, bir nesnenin hangi kategorilere ait olduğunu ve hangi kateg
 
 Örneğin, bir oyunda dört çarpışma kategorisi vardır: oyuncu (0), düşman (1), oyuncu mermisi (2) ve düşman mermisi (3). Ne oyuncular ne de düşmanlar kendi mermileriyle çarpışmamalı, mermiler de diğer mermilerle çarpışmamalı. Ancak oyuncular düşman mermileriyle, düşmanlar da oyuncu mermileriyle çarpışıyor.
 
-![Ekran Resmi 2024-04-27 01 50 30 Orta](https://github.com/setanarut/bulimia/assets/36481442/f7b0b5c4-794e-4904-bb28-29c0ae7329d1)
+| Nesne        | Kategori | Maske (çarpışacaklar) |
+|--------------|----------|-----------------------|
+| Oyuncu       | 1        | 4,5                   |
+| Düşman       | 2        | 2,3,5                 |
+| Oyuncu Mermi | 3        | 1,5                   |
+| Düşman Mermi | 4        | 2,5                   |
+| Duvar        | 5        | 1,2,3,4               |
 
 Bu örnekteki her şeyin duvarlarla çarpıştığını unutmayın. Ayrıca düşmanlar birbirleriyle çarpışıyor.
 
