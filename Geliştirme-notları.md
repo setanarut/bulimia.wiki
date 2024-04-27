@@ -26,6 +26,27 @@ Varsayılan olarak nesneler her kategoride bulunur ve her kategoriyle çarpış�
 
 Nesneler birden fazla kategoriye ayrılabilir. Örneğin, kırmızı takım için bir kategoriniz olabilir ve kırmızı oyuncu merminiz olabilir. Yukarıdaki örnekte her nesnenin yalnızca bir kategorisi vardır. Bir nesnede birden fazla kategori kullanıyorsanız, oyununuzun ihtiyaçlarına daha iyi uyacak şekilde özelleştirmek için cpShapeFilteryapıyı ve cpShapeFilterReject()işlevi de değiştirmeyi düşünebilirsiniz.chipmunk_private.h
 
-Varsayılan tür categoriesve maskin , çoğu sistemde 32 bit çözünürlüğe sahip olandır cpShapeFilter. Çalışmak için daha fazla parçaya ihtiyacınız varsa yeniden unsigned inttanımlayabilirsiniz .cpBitmaskchipmunk_types.h
+### Örnek kod
 
-Çarpışma işleyicilerini kullanarak çarpışmaları filtrelemenin son bir yolu vardır. Daha fazla bilgi için [geri aramalar bölümüne](https://chipmunk--physics-net.translate.goog/release/ChipmunkLatest-Docs/?_x_tr_sl=auto&_x_tr_tl=tr&_x_tr_hl=tr&_x_tr_pto=wapp#Callbacks) bakın . Çarpışma çözümleyicileri daha esnek olabilir ancak daha yavaş olabilir. Hızlı çarpışma filtreleme, pahalı çarpışma tespit kodunu çalıştırmadan önce çarpışmaları reddeder, bu nedenle grup veya kategori maskelerinin kullanılması tercih edilir.
+Çarpışmalar bitmask operatörleri kullanarak kategorilere atanır. Bitmask operatörleri için detayli bilgi:  
+https://yourbasic.org/golang/bitwise-operator-cheat-sheet/
+
+```Go
+var BitmaskPlayer = uint(1)
+var BitmaskEnemy = uint(2)
+var BitmaskBomb = uint(4)
+var BitmaskFood = uint(8)
+var BitmaskWall = uint(16)
+var BitmaskCollectible = uint(32)
+var BitmaskBombRaycast = uint(64)
+
+var FilterPlayer cm.ShapeFilter = cm.NewShapeFilter(0, BitmaskPlayer, cm.ALL_CATEGORIES)
+var FilterEnemy cm.ShapeFilter = cm.NewShapeFilter(0, BitmaskEnemy, cm.ALL_CATEGORIES)
+var FilterBomb cm.ShapeFilter = cm.NewShapeFilter(0, BitmaskBomb, cm.ALL_CATEGORIES)
+var FilterFood cm.ShapeFilter = cm.NewShapeFilter(0, BitmaskFood, cm.ALL_CATEGORIES)
+var FilterWall cm.ShapeFilter = cm.NewShapeFilter(0, BitmaskWall, cm.ALL_CATEGORIES)
+var FilterCollectible cm.ShapeFilter = cm.NewShapeFilter(0, BitmaskCollectible, cm.ALL_CATEGORIES)
+
+// Explosion raycast must not collide with the bomb itself. &^ is Bitclear (AND NOT) operator
+var FilterBombRaycast cm.ShapeFilter = cm.NewShapeFilter(0, BitmaskBombRaycast, cm.ALL_CATEGORIES&^BitmaskBomb)
+```
